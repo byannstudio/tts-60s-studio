@@ -1,0 +1,20 @@
+* { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+body { margin: 0; background: #0f1115; color: #eef2f7; }
+.container { max-width: 760px; margin: 40px auto; padding: 24px; background: #171b22; border-radius: 14px; }
+.subtitle { color: #9aa4b2; margin-top: -8px; }
+label { display: block; margin: 14px 0 6px; font-size: 14px; color: #cbd5e1; }
+input, select, textarea {
+  width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #2b3240;
+  background: #0f1115; color: #fff; font-size: 14px;
+}
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.actions { display: flex; gap: 12px; margin-top: 16px; align-items: center; }
+button, .btn {
+  padding: 11px 16px; border-radius: 8px; border: 0; cursor: pointer;
+  background: #3b82f6; color: #fff; font-weight: 600; text-decoration: none;
+}
+.btn.secondary { background: #10b981; }
+.disabled { opacity: 0.4; pointer-events: none; }
+.status { color: #93c5fd; min-height: 20px; }
+audio { width: 100%; margin-top: 12px; }
+@media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }

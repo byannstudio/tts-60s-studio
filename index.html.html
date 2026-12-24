@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TTS 60s Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>TTS 60s Studio</h1>
+    <p class="subtitle">Input teks bebas → pecah per kalimat → maks. 60 detik → download MP3.</p>
+
+    <label for="provider">Provider AI TTS</label>
+    <select id="provider">
+      <option value="elevenlabs">ElevenLabs (REST API)</option>
+      <option value="custom">Custom OpenAI-compatible / Proxy Endpoint</option>
+    </select>
+
+    <div class="grid">
+      <div>
+        <label for="apiKey">API Key (tersimpan lokal di browser)</label>
+        <input id="apiKey" type="password" placeholder="sk-... atau xi-..." />
+      </div>
+      <div>
+        <label for="endpoint">Endpoint URL (khusus Custom/Proxy)</label>
+        <input id="endpoint" type="text" placeholder="https://your-worker.workers.dev/tts" />
+      </div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <label for="voiceId">Voice ID / Voice Name</label>
+        <input id="voiceId" type="text" value="NOpBlnGInO9m6vDvFkFC" />
+      </div>
+      <div>
+        <label for="modelId">Model ID</label>
+        <input id="modelId" type="text" value="eleven_v4" />
+      </div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <label for="lang">Language Code</label>
+        <input id="lang" type="text" value="id" />
+      </div>
+      <div>
+        <label for="maxSec">Batas Durasi Maks (detik)</label>
+        <input id="maxSec" type="number" value="60" min="10" max="60" />
+      </div>
+    </div>
+
+    <label for="textInput">Kalimat / Naskah</label>
+    <textarea id="textInput" rows="7" placeholder="Tulis kalimat pendek atau panjang di sini..."></textarea>
+
+    <div class="actions">
+      <button id="generateBtn" type="button">Generate MP3 (Max 60s)</button>
+      <a id="downloadLink" class="btn secondary disabled" download="output-60s.mp3">Download MP3</a>
+    </div>
+
+    <p id="status" class="status">Siap.</p>
+    <audio id="player" controls></audio>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
