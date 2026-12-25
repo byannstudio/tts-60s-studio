@@ -91,7 +91,7 @@ async function getAudioDurationSec(arrayBuffer) {
 
 els.generateBtn.addEventListener("click", async () => {
   const rawText = els.textInput.value.trim();
-  const maxSec = Math.min(60, Math.max(10, Number(els.maxSec.value) || 60));
+  const maxSec = Math.max(10, Number(els.maxSec.value) || 60);
   if (!rawText) return;
 
   els.generateBtn.disabled = true;
